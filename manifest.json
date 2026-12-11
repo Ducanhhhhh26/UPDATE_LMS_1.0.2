@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Rikkei LMS Video Monitor",
+  "version": "1.0.2",
+  "description": "Phát video khả dụng và theo dõi hoàn thành chính thức của khóa AI Driven.",
+  "host_permissions": [
+    "https://lms-student.rikkei.edu.vn/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LMS Video Monitor",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lms-student.rikkei.edu.vn/*"
+      ],
+      "js": [
+        "lib/api.js",
+        "lib/solver.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.css"
+      ],
+      "matches": [
+        "https://lms-student.rikkei.edu.vn/*"
+      ]
+    },
+    {
+      "resources": [
+        "icons/*.png"
+      ],
+      "matches": [
+        "https://lms-student.rikkei.edu.vn/*"
+      ]
+    }
+  ],
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
